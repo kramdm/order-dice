@@ -4,15 +4,19 @@
 @media(max-width:1050px){.grid>aside{position:static;max-height:none}#cat{max-height:46vh}.grid{grid-template-columns:1fr 1.35fr}.ins{grid-column:1/-1;position:static;max-height:none}.tank{display:none}.hero{padding:20px}.metrics{gap:16px}.tools select{max-width:180px}}
 @media(max-width:720px){.grid{display:flex;flex-direction:column}.grid>*{width:100%;position:static;max-height:none}header{flex-wrap:wrap;gap:6px}header button{padding:7px;font-size:12px}.logo{font-size:17px}header .muted,#status{display:none}.metrics{gap:12px;justify-content:space-between;width:100%}.metrics b{font-size:23px}.metrics em{font-size:13px}.hero{gap:14px}.tools{gap:6px}.sp:empty{display:none}.tools select{max-width:100%}#cat{max-height:235px}.item{padding:10px}main{padding:10px}.ins{order:1}section{order:2}.tank{display:block;left:55%;width:52%;opacity:.18;top:0}}
 @media print{body>*{display:none!important}#paper{display:block!important;white-space:pre-wrap;font:11pt/1.5 Arial}body{background:white}}
+
+.card{margin:10px 0;border-radius:7px;background:#f4f7f3;padding:9px}.card table{width:100%;font-size:12px;border-collapse:collapse}.card td,.card th{text-align:left;padding:4px;border-bottom:1px solid #dce3da}.card small{margin-top:7px}.battleRow{display:grid;grid-template-columns:minmax(190px,1fr) 205px 142px 155px 85px;align-items:center;padding:12px 16px;gap:12px;border-top:1px solid var(--l)}.battleRow summary{cursor:pointer;font-weight:600}.counter{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px}.counter button{padding:6px 10px}.out{background:#e4e7df;color:#67736e}.out summary{text-decoration:line-through}.battleRow select{font-size:13px}.armyfilters{display:grid;grid-template-columns:1fr 96px;gap:5px;margin-bottom:9px}.armyfilters select{font-size:13px;padding:8px 4px}.v{font:600 11px Consolas;background:#d7e9e0;color:#134436;padding:3px 6px;border-radius:5px}.ins .card{overflow:auto}details{min-width:0;overflow-wrap:anywhere}.hero .row{min-width:0}.hero>div{max-width:100%}
+@media(max-width:960px){.battleRow{grid-template-columns:1fr 1fr}.battleRow details{grid-column:1/-1}.battleRow select{grid-column:1/-1}.battleRow>.sm{grid-column:1/-1}header{flex-wrap:wrap}.tools select{max-width:180px}.card{overflow:auto}}
+@media(max-width:550px){.counter{font-size:12px}.counter button{padding:5px 8px}.battleRow{padding:10px;gap:7px}.metrics{flex-wrap:wrap}.tools select{max-width:100%}h1{font-size:20px}header{justify-content:space-between}}
 </style>
-<header><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#164e42"/><g fill="#fff"><circle cx="9" cy="9" r="2.5"/><circle cx="23" cy="23" r="2.5"/><circle cx="23" cy="9" r="2.5"/><circle cx="9" cy="23" r="2.5"/></g><circle cx="16" cy="16" r="3" fill="#ffa16d"/></svg><strong class="logo">ORDER DICE</strong><span class="muted">/　Bolt Action V3</span><div class="sp"></div><button onclick="openFile()">Импорт</button><button onclick="exportsMenu()">Экспорт ↗</button><button class="primary" onclick="settings(true)">＋ Ростер</button></header>
+<header><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#164e42"/><g fill="#fff"><circle cx="9" cy="9" r="2.5"/><circle cx="23" cy="23" r="2.5"/><circle cx="23" cy="9" r="2.5"/><circle cx="9" cy="23" r="2.5"/></g><circle cx="16" cy="16" r="3" fill="#ffa16d"/></svg><strong class="logo">ORDER DICE</strong><span class="v">v0.5</span><span class="muted">/　Bolt Action V3</span><div class="sp"></div><button onclick="share()">Поделиться</button><button onclick="openFile()">Импорт</button><button onclick="exportsMenu()">Экспорт ↗</button><button class="primary" onclick="settings(true)">＋ Ростер</button></header>
 <main><div class="hero"><svg class="tank" viewBox="0 0 400 140" fill="none" stroke="#acd4c1" stroke-width="1.6"><path d="M25 93h264l-34 32H60zM24 88l16-21h210l39 14v7H24zm34-21 18-28h107l37 28M92 38V28h43v10M76 39l-2-35M46 70l-20 7v7m181-27h67v-9l-79-3-15-9m94 14h107v5H274M100 46h32v14h-32zM145 46h17v8h-17zM86 67v-9M53 95l21 25h169l28-25zm-24 7h-9m267 0h17"/><g id="wheels"></g><path stroke-dasharray="4 6" d="M9 131h380M318 6v120M10 51h58"/></svg><div id="identity"></div><div class="metrics" id="stats"></div></div>
-<div class="tools"><select id="switcher" aria-label="Мои ростеры" onchange="pick(+this.value)"></select><button onclick="fork()">Копия</button><button id="undo" onclick="back()">↶ Отменить</button><span class="sp"></span><small id="status"></small><button id="audit" onclick="review()"></button></div>
+<div class="tools"><select id="switcher" aria-label="Мои ростеры" onchange="pick(+this.value)"></select><button onclick="fork()">Копия</button><button id="undo" onclick="back()">↶ Отменить</button><span class="sp"></span><small id="status"></small><button class="primary" id="play" onclick="mode()">▶ В бой</button><button id="audit" onclick="review()"></button></div>
 <div id="warning"></div>
-<div class="grid"><aside><div class="top"><h2>Каталог</h2><button class="sm" onclick="manual()">＋ Свой юнит</button></div><div class="pad"><input class="wide" type="search" id="query" placeholder="Поиск · leFH, 105, гаубица…" aria-label="Поиск юнитов" oninput="catalog()"><div class="wrap" id="chips"></div><small id="target" style="margin-top:12px"></small></div><div id="cat"></div></aside>
+<div id="battle" hidden></div><div id="work"><div class="grid"><aside><div class="top"><h2>Каталог</h2><button class="sm" onclick="manual()">＋ Свой юнит</button></div><div class="pad"><div class="armyfilters"><select id="country" aria-label="Армия" onchange="setArmy(+this.value)"></select><select id="year" aria-label="Год" onchange="change(()=>R().year=+this.value)"><option value="0">Все годы</option><option>1939</option><option>1940</option><option>1941</option><option>1942</option><option>1943</option><option>1944</option><option>1945</option></select></div><input class="wide" type="search" id="query" placeholder="Поиск · leFH, 105, гаубица…" aria-label="Поиск юнитов" oninput="catalog()"><div class="wrap" id="chips"></div><small id="target" style="margin-top:12px"></small></div><div id="cat"></div></aside>
 <section><div class="top"><h2>Состав армии</h2><button class="primary sm" onclick="platoon()">＋ Взвод</button></div><div id="army"></div></section>
 <aside class="ins" id="ins"></aside></div>
-<div class="footer">Order Dice · Независимый конструктор для Bolt Action V3. Стартовый каталог Германии, 1942. Сверяй очки и ограничения с книгой армии и условиями игры.</div></main>
+</div><div class="footer">Order Dice · Независимый конструктор для Bolt Action V3. Каталог неполный · 18 списков. Год фильтрует только известные даты. Сверяй очки и ограничения с книгой армии и условиями игры.</div></main>
 <dialog id="modal"></dialog><input hidden id="file" type="file" accept=".json,application/json"><div id="toast" hidden></div><pre id="paper"></pre>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),copy=x=>JSON.parse(JSON.stringify(x)),sum=a=>a.reduce((x,y)=>x+y,0)
@@ -48,9 +52,45 @@ const db=[
 ['Sd.Kfz. 250/1','Бронетранспортёр БТР',0,55],
 ['15 cm sIG 33 auf Pz I','Самоходная тяжёлая гаубица 150 мм',1,175,cmd]
 ]
-const make=(id,on=false)=>({id,on:on?Object.keys(db[id][4]||{}):[],quality:id===1&&on?'Veteran':'Regular',men:10,note:'',override:null})
+const countries={"DE":"Германия","SU":"СССР","US":"США","GB":"Великобритания","JP":"Япония","IN":"Индия","Italy":"Италия","Finland":"Финляндия","Poland":"Польша","Hungary":"Венгрия","Romania":"Румыния","France":"Франция","Belgium":"Бельгия","Netherlands":"Нидерланды","Bulgaria":"Болгария","Greece":"Греция","Norway":"Норвегия","Partisans":"Партизаны"}
+const more=[["DE","inf","Heer Grenadier Squad",[null,100],1942,10,{"MP40":4,"MG42":15,"Panzerfaust":15}],["DE","inf","Heer Veteran Grenadier Squad",[null,null,78],1942,6,{"5 × MP40":20,"2 × Panzerfaust":30}],["DE","inf","Fallschirmjäger · LW",[null,null,98],1943,7,{}],["DE","at","Panzerschreck",[null,80],1943,0,{}],["DE","gun","PaK 40 · 75 mm",[null,100],1942,0,{}],["DE","tank","Panzer IV G/H/J",[null,225],1942,0,{}],["DE","tank","Panzer IV B–F1",[null,null,210],1939,0,{}],["DE","tank","StuG III F–G",[null,null,258],1942,0,{}],["DE","tank","Sd.Kfz. 223",[null,null,90],1939,0,{}],["DE","tank","Panther",[null,298],1943,0,{}],["DE","tank","Sd.Kfz. 10/4 · Flak",[null,45],1939,0,{}],["DE","tank","Panzer IV G/H/J · Veteran",[null,null,280],1942,0,{}],["SU","hq","Platoon Commander",[null,30,39],0,0,{}],["SU","inf","LMG Squad",[null,80],0,8,{"2 × ДП":30}],["SU","inf","Veterans Squad",[null,null,104],0,8,{"8 × ППШ":32}],["SU","inf","NKVD Squad",[null,104],0,8,{}],["SU","inf","Scout Squad",[null,null,60],0,4,{}],["SU","inf","Scout Squad · Infiltrator",[null,null,76],0,4,{}],["SU","at","Anti-tank Rifle Team",[null,null,33],1941,0,{}],["SU","sniper","Sniper Team",[null,null,67],0,0,{}],["SU","hw","Medium Machine Gun",[null,50,65],0,0,{}],["SU","hw","Medium Mortar",[null,45,59],0,0,{"Корректировщик":10}],["SU","gun","ЗиС-3 · 76 мм",[null,85],1942,0,{}],["SU","tank","Т-34/76 · T-34",[null,195],1940,0,{}],["SU","tank","Т-34/85 · T-34",[null,225],1944,0,{}],["SU","tank","БМ-13 · Katyusha",[null,75,90],1941,0,{}],["SU","at","Tank Hunters",[null,null,51],0,3,{}],["US","hq","Platoon Commander",[null,30,39],0,0,{}],["US","inf","US Army Rifle Squad",[null,80],0,8,{"BAR":6}],["US","inf","Armored Infantry MG Squad",[null,66],0,6,{"2 × LMG":30}],["US","inf","Pathfinders Squad",[null,null,90],1944,6,{}],["US","at","Bazooka",[null,60,78],1942,0,{}],["US","sniper","Sniper Team",[null,null,67],0,0,{}],["US","hw","Heavy Machine Gun",[null,70],0,0,{}],["US","hw","Medium Machine Gun",[null,null,65],0,0,{}],["US","hw","Medium Mortar",[null,45,59],0,0,{"Корректировщик":10}],["US","gun","57 mm AT Gun M1",[null,70,91],1943,0,{}],["US","gun","M1A1 Light Artillery",[null,null,54],0,0,{}],["US","tank","M8 Greyhound",[null,105],1943,0,{}],["US","tank","M4A1 Sherman 75 mm",[null,null,246],1942,0,{}],["GB","hq","Platoon Commander",[null,30,39],0,0,{}],["GB","inf","Rifle Section",[null,80],0,8,{"LMG":15}],["GB","inf","Airborne Section",[null,null,98],1941,7,{"5 × SMG":20}],["GB","support","Artillery Forward Observer",[null,75],0,0,{}],["GB","at","PIAT",[null,40],1943,0,{}],["GB","hw","Light Mortar",[null,30],0,0,{}],["GB","hw","Heavy Mortar",[null,60],0,0,{}],["GB","hw","Medium Machine Gun",[null,null,65],0,0,{}],["GB","gun","QF 6-pdr",[null,70],1942,0,{}],["GB","tank","Cromwell",[null,220],1944,0,{}],["GB","tank","Humber Mk II",[null,null,114],1941,0,{}],["JP","hq","Platoon Commander",[null,30,39],0,0,{}],["JP","inf","IJA Infantry Squad",[null,null,91],0,7,{}],["JP","inf","SNLF Squad",[null,null,84],0,6,{}],["JP","inf","Sennyuu Infiltrator Team",[null,null,72],0,5,{}],["JP","hw","Light Mortar",[null,null,43],0,0,{}],["JP","hw","Medium Machine Gun",[null,null,65],0,0,{}],["JP","at","Suicide Anti-tank Team",[null,20],0,0,{}],["JP","gun","Type 91 · 105 mm",[null,95],0,0,{}],["JP","tank","Type 97 Chi-Ha",[null,135],1939,0,{}],["JP","tank","Type 4 Ho-Ro",[null,175],1944,0,{}],["IN","hq","Platoon Commander",[null,30,39],0,0,{}],["IN","inf","Rifle Section",[null,null,91],0,7,{"Ayo Gorkhali!":28}],["IN","inf","Commando Subsection",[null,null,80],0,5,{"4 × SMG":12}],["IN","at","PIAT",[null,40],1943,0,{}],["IN","sniper","Sniper Team",[null,52],0,0,{}],["IN","hw","Light Mortar",[null,30],0,0,{}],["IN","hw","Medium Mortar",[null,45],0,0,{"Корректировщик":10}],["IN","gun","QF 6-pdr",[null,70],1942,0,{}],["IN","tank","M3 Grant I",[null,225],1942,0,{}],["IN","tank","M3A3 Stuart V",[null,135],1943,0,{}],["Italy","hq","Platoon Commander",[21,30,39],0,0],["Italy","support","Medic",[null,null,30],0,0],["Italy","support","Forward Observer",[null,75,90],0,0],["Italy","inf","Infantry Section",[35,50,null],0,5],["Italy","inf","San Marco Marines Infantry Section",[null,null,70],0,5],["Italy","inf","Camicie Nere (Blackshirts) Militia Infantry Section",[null,50,null],0,5],["Italy","inf","Alpini or Bersaglieri Infantry Section",[null,null,65],0,5],["Italy","inf","Paracadutisti (Paratroopers) Infantry Section",[null,null,70],0,5],["Italy","inf","Colonial Troops Infantry Section",[40,null,null],0,5],["Italy","inf","Cavalry Section",[null,null,80],0,5],["Italy","hw","Mortar Team",[21,30,39],0,0],["Italy","hw","Machine Gun Team",[35,50,65],0,0],["Italy","eng","Flamethrower Team",[null,50,65],0,0],["Italy","sniper","Sniper Team",[null,52,67],0,0],["Italy","at","Anti-Tank Team",[18,25,33],0,0],["Italy","gun","Howitzers",[null,45,59],0,0],["Italy","gun","Anti-Tank Guns",[32,45,59],0,0],["Italy","gun","AA Automatic Cannons",[25,35,46],0,0],["Italy","gun","Dual-Purpose AA/AT Guns",[70,100,130],0,0],["Italy","tank","Tankettes",[40,50,60],0,0],["Italy","tank","Medium Tanks",[100,125,150],0,0],["Italy","tank","‘Light’ Semovente",[56,70,84],0,0],["Italy","tank","‘Heavy’ Semovente",[136,170,204],0,0],["Italy","tank","100/17 On Lancia 3RO",[84,105,null],0,0],["Italy","tank","AA Trucks",[44,55,66],0,0],["Italy","tank","Sahariana",[null,null,30],0,0],["Italy","tank","L6/40",[80,100,120],0,0],["Italy","tank","Lancia Ansaldo IZ and IZM",[64,80,96],0,0],["Italy","tank","Autoblinda",[80,100,120],0,0],["Italy","truck","Fiat 508 CM",[15,19,23],0,0],["Italy","truck","Mule Team",[6,8,10],0,0],["Italy","truck","Breda 61 Artillery Tractor",[22,27,32],0,0],["Italy","tank","Autoprotetto S37",[34,43,52],0,0],["Finland","hq","Platoon Commander",[null,30,39],0,0],["Finland","support","Medic",[null,23,30],0,0],["Finland","support","Forward Observer",[null,75,90],0,0],["Finland","inf","Rifle Squad",[null,50,65],0,5],["Finland","inf","Recon/Light Infantry Squad",[null,null,65],0,5],["Finland","inf","Kaukopartio Long Distance Recon Squads",[null,null,115],0,5],["Finland","hw","Machine Gun Team",[null,50,65],0,0],["Finland","sniper","Sniper Team",[null,54,70],0,0],["Finland","at","Anti-Tank Team",[null,25,33],0,0],["Finland","hw","Mortar Team",[null,30,39],0,0],["Finland","eng","Flamethrower Team",[null,50,65],0,0],["Finland","gun","Howitzers",[null,45,59],0,0],["Finland","gun","Anti-Tank Guns",[null,50,60],0,0],["Finland","gun","AA Automatic Cannons",[null,40,52],0,0],["Finland","tank","Tankettes",[null,70,84],0,0],["Finland","tank","Captured Soviet Light Tanks",[null,116,139],0,0],["Finland","tank","Captured Soviet Medium Tanks",[null,null,218],0,0],["Finland","tank","Captured Soviet Heavy Tanks",[null,null,316],0,0],["Finland","tank","BT-42",[null,155,186],1942,0],["Finland","tank","Stug III Sturmi",[null,220,264],1943,0],["Finland","tank","Captured Soviet Armoured Cars",[null,60,72],0,0],["Finland","tank","Captured T-20 Komsomolets",[null,40,48],0,0],["Poland","hq","Platoon Commander",[21,30,39],0,0],["Poland","support","Medic",[null,null,30],0,0],["Poland","support","Forward Observer",[null,75,90],0,0],["Poland","inf","Infantry Section",[42,60,78],0,6],["Poland","inf","Polish Motorcycle Section",[null,90,115],0,6],["Poland","inf","Cavalry Section",[null,78,96],0,6],["Poland","hw","Machine Gun Team",[35,50,65],0,0],["Poland","at","Anti-Tank Rifle Team",[18,25,33],0,0],["Poland","sniper","Marksman",[null,40,50],0,0],["Poland","hw","Mortar Team",[21,30,39],0,0],["Poland","gun","Howitzers",[32,45,59],0,0],["Poland","gun","Anti-Tank Guns",[35,50,65],0,0],["Poland","gun","AA Automatic Cannons",[25,35,46],0,0],["Poland","tank","Tankettes and Light Tanks",[52,65,78],0,0],["Poland","tank","Renault FT",[24,30,36],0,0],["Poland","tank","Renault R35",[84,105,126],0,0],["Poland","tank","Hotchkiss H35",[84,105,126],0,0],["Poland","tank","7TP",[92,115,138],0,0],["Poland","tank","Armoured Cars",[56,70,84],0,0],["Poland","truck","Half-Track Truck",[33,41,49],0,0],["Poland","truck","Pzinz 302 Field Car",[17,21,25],0,0],["Poland","truck","C4P Half-Track Tractor",[12,15,18],0,0],["Hungary","hq","Platoon Commander",[21,30,39],0,0],["Hungary","support","Medic",[null,null,30],0,0],["Hungary","support","Forward Observer",[null,75,90],0,0],["Hungary","inf","Infantry Section",[34,49,64],0,5],["Hungary","inf","Cavalry Section",[null,null,96],0,6],["Hungary","hw","Machine Gun Team",[35,50,65],0,0],["Hungary","at","Anti-Tank Team",[18,25,33],0,0],["Hungary","hw","Mortar Team",[21,30,39],0,0],["Hungary","sniper","Sniper Team",[null,52,67],0,0],["Hungary","eng","Flamethrower Team",[null,50,65],0,0],["Hungary","gun","Anti-Tank Guns",[35,50,65],0,0],["Hungary","gun","Mace Thrower",[96,120,null],0,0],["Hungary","gun","Howitzers",[32,45,59],0,0],["Hungary","gun","150mm Nebelwerfer 41",[46,65,85],0,0],["Hungary","gun","AA Automatic Cannons",[35,50,65],0,0],["Hungary","tank","CV33 or CV35 Tankette",[44,55,66],0,0],["Hungary","tank","38M Toldi II",[72,90,108],1942,0],["Hungary","tank","40M Turán",[140,175,210],1942,0],["Hungary","tank","43M Zrínyi II",[160,200,240],1943,0],["Hungary","tank","Armoured Cars",[64,80,96],0,0],["Hungary","tank","Nimrod Self-Propelled Anti-Aircraft Gun",[68,85,102],0,0],["Romania","hq","Platoon Commander",[21,30,39],0,0],["Romania","support","Medic",[null,null,30],0,0],["Romania","support","Forward Observer",[null,75,90],0,0],["Romania","inf","Infantry Section",[null,54,69],0,5],["Romania","inf","Cavalry Section",[null,78,96],0,6],["Romania","hw","Mortar Team",[24,35,46],0,0],["Romania","hw","Machine Gun Team",[35,50,65],0,0],["Romania","at","Panzerschreck Team",[56,80,104],1943,0],["Romania","sniper","Sniper Team",[null,52,67],0,0],["Romania","eng","Flamethrower Team",[null,50,65],0,0],["Romania","gun","Howitzers",[32,45,59],0,0],["Romania","gun","Anti-Tank Guns",[32,45,59],0,0],["Romania","gun","AA Automatic Cannons",[28,40,52],0,0],["Romania","tank","Renault R35",[84,105,126],0,0],["Romania","tank","Tank Destroyer",[84,105,126],0,0],["France","hq","Platoon Commander",[21,30,39],0,0],["France","inf","Infantry Section",[35,50],0,5],["France","support","Medic",[null,23,30],0,0],["France","support","Forward Observer",[null,75,90],0,0],["France","hw","Machine Gun Team",[35,50,65],0,0],["France","tank","Renault FT",[24,30,36],0,0],["France","tank","Char D / Renault Light Tank",[84,105,126],0,0],["France","tank","FCM 36 / AMC 35 / Somua S35",[84,105,126],0,0],["France","tank","Char B1 / B1 bis",[176,220,264],0,0],["France","tank","Armoured Cars",[56,70,84],0,0],["Belgium","hq","Platoon Commander",[21,30,39],0,0],["Belgium","support","Medic",[null,23,30],0,0],["Belgium","support","Forward Observer",[null,75,90],0,0],["Belgium","inf","Infantry Section",[35,50,null],0,5],["Belgium","inf","Chasseurs Ardennais",[null,null,78],0,6],["Belgium","inf","Cavalry Troop",[null,null,65],0,5],["Belgium","hw","Machine Gun Team",[35,50,65],0,0],["Belgium","at","Boys Anti-Tank Rifle Team",[18,25,33],0,0],["Belgium","sniper","Sniper Team",[null,52,67],0,0],["Belgium","hw","Mortar Team",[21,30,39],0,0],["Belgium","gun","Howitzers",[32,45,59],0,0],["Belgium","gun","Anti-Tank Guns",[49,70,91],0,0],["Belgium","gun","AA Automatic Cannons",[35,50,65],0,0],["Belgium","tank","Light Tanks",[24,30,36],0,0],["Belgium","tank","Vickers Carden-Loyd Mk.VI 47mm FRC Tank Destroyer",[68,85,102],0,0],["Belgium","tank","Minerva Armoured Car",[48,60,72],0,0],["Belgium","tank","ACG-1",[108,135,162],0,0],["Belgium","tank","Citroen-Kegresse Half-Track",[32,40,48],0,0],["Belgium","truck","Field Cars",[15,19,23],0,0],["Belgium","tank","Berliet VUDB Carrier",[46,57,68],0,0],["Belgium","truck","Armoured Tractors",[31,39,47],0,0],["Netherlands","hq","Platoon Commander",[21,30,39],0,0],["Netherlands","support","Forward Observer",[null,75,null],0,0],["Netherlands","support","Medic",[null,23,null],0,0],["Netherlands","inf","Infantry Section",[35,50,null],0,5],["Netherlands","inf","Indonesian Infantry Section",[35,null,null],0,5],["Netherlands","inf","Motorcycle Section",[null,75,null],0,5],["Netherlands","at","Anti-Tank Rifle Team",[18,25,33],0,0],["Netherlands","hw","Machine Gun Team",[35,50,65],0,0],["Netherlands","sniper","Sniper Team",[null,52,67],0,0],["Netherlands","hw","Mortar Team",[32,45,59],0,0],["Netherlands","gun","Howitzers",[32,45,59],0,0],["Netherlands","gun","Anti-Tank Guns",[32,45,59],0,0],["Netherlands","gun","AA Automatic Cannons",[25,35,46],0,0],["Netherlands","tank","Carden Lloyd Tankette",[36,45,null],0,0],["Netherlands","tank","Light Tanks",[60,75,90],0,0],["Netherlands","tank","Armoured Cars",[64,80,96],0,0],["Netherlands","truck","Overalwagen Trucks",[44,55,null],0,0],["Netherlands","tank","Armoured Carriers",[38,47,null],0,0],["Netherlands","truck","Jeeps and Light Utility Trucks",[14,18,22],0,0],["Netherlands","tank","Armed Trucks",[38,47,56],0,0],["Bulgaria","hq","Platoon Commander",[21,30,39],0,0],["Bulgaria","support","Medic",[null,null,30],0,0],["Bulgaria","support","Forward Observer",[null,75,90],0,0],["Bulgaria","inf","Infantry Section",[34,49,null],0,5],["Bulgaria","inf","Mounted Section",[null,null,80],0,5],["Bulgaria","hw","Machine Gun Team",[35,50,65],0,0],["Bulgaria","sniper","Sniper Team",[null,52,67],0,0],["Bulgaria","at","Anti-Tank Team",[18,25,33],0,0],["Bulgaria","hw","Mortar Team",[21,30,39],0,0],["Bulgaria","eng","Flamethrower Team",[null,50,65],0,0],["Bulgaria","gun","Howitzers",[32,45,59],0,0],["Bulgaria","gun","Anti-Tank Guns",[35,50,65],0,0],["Bulgaria","gun","AA Automatic Cannons",[25,35,46],0,0],["Bulgaria","tank","CV33 Tankette",[44,55,null],0,0],["Bulgaria","tank","Somua S35",[114,135,156],0,0],["Bulgaria","tank","Renault R35",[84,105,126],0,0],["Greece","hq","Platoon Commander",[21,30,39],0,0],["Greece","support","Medic",[null,null,30],0,0],["Greece","support","Forward Observer",[null,75,90],0,0],["Greece","inf","Infantry Section",[35,50,null],0,5],["Greece","inf","Cavalry Troop",[null,null,80],0,5],["Greece","hw","Machine Gun Team",[35,50,65],0,0],["Greece","sniper","Sniper Team",[null,52,67],0,0],["Greece","at","Anti-Tank Rifle Team",[18,25,33],0,0],["Greece","hw","Mortar Team",[21,30,39],0,0],["Greece","gun","Howitzers",[32,45,59],0,0],["Greece","gun","Anti-Tank Guns",[32,45,59],0,0],["Greece","gun","AA Automatic Cannons",[25,35,46],0,0],["Greece","tank","Renault FT",[24,30,36],0,0],["Greece","tank","Vickers Light Tank",[68,85,102],0,0],["Greece","tank","L3/35 Tankette",[52,65,78],0,0],["Greece","tank","Peerless Armoured Car",[64,80,96],0,0],["Greece","tank","Bren Carrier",[40,50,60],0,0],["Norway","hq","Platoon Commander",[21,30,39],0,0],["Norway","inf","Infantry Section",[35,50,65],0,5],["Norway","support","Medic",[null,23],0,0],["Norway","support","Forward Observer",[null,75],0,0],["Norway","hw","Machine Gun Team",[35,50],0,0],["Norway","hw","Mortar Team",[21,30,39],0,0],["Norway","sniper","Sniper Team",[null,52,67],0,0],["Partisans","hq","Platoon Commander",[21,30,null],0,0],["Partisans","support","Liaison Officers",[null,75,90],0,0],["Partisans","inf","Partisan Squad",[35,50,65],0,0],["Partisans","inf","Partisan Cavalry Squad",[null,65,null],0,5],["Partisans","eng","Flamethrower Team",[32,40,null],0,0],["Partisans","hw","Machine Gun Team",[35,50,null],0,0],["Partisans","sniper","Sniper Team",[36,52,68],0,0],["Partisans","hw","Mortar Team",[21,30,39],0,0],["Partisans","at","Anti-Tank Team",[18,25,null],0,0],["Partisans","gun","Howitzers",[35,50,null],0,0],["Partisans","gun","AA Automatic Cannons",[25,35,null],0,0],["Partisans","gun","Anti-Tank Guns",[35,50,null],0,0]]
+const grades=['Inexperienced','Regular','Veteran'], roles={hq:'Командир',inf:'Пехота',support:'Поддержка',sniper:'Снайпер',at:'Противотанковый расчёт',tank:'Бронетехника',hw:'Тяжёлое оружие',gun:'Артиллерия',truck:'Транспорт',eng:'Инженеры'}
+const originals='hq inf truck sniper support tank tank hw hw gun gun tank gun gun gun hw at tank tank truck truck support tank truck tank'.split(' ')
+const years=[0,0,1939,0,0,1941,1939,0,0,1939,1939,1939,1940,1939,0,0,0,1939,1939,1940,1940,0,0,1941,1940]
+const meta=db.map(([name,desc,t,b],id)=>({c:'DE',role:originals[id],y:years[id],prices:({0:[21,30,39],1:[null,100,130],3:[null,52,67],7:[32,45,59],8:[35,50,65],11:[null,90,108],16:[null,25,33]})[id]||[null,b]}))
+for(const [c,role,name,prices,y,n,options] of more){
+ const t=({tank:1,hw:2,gun:3,eng:4})[role]||0
+ db.push([name,roles[role]+(n?' · '+n+' чел.':'')+(y?' · с '+y:''),t,prices[1]??prices[2]??prices[0],options||(role==='tank'?cmd:{})])
+ if(role==='tank'&&db.at(-1)[4])db.at(-1)[4]={...db.at(-1)[4],...cmd}
+ meta.push({c,role,prices,y,n})
+}
+const baseGrade=i=>i<0?'Regular':grades[[1,2,0].find(k=>meta[i].prices[k]!=null)]
+const make=(id,on=false)=>({id,on:on?Object.keys(db[id][4]||{}):[],quality:id===1&&on?'Veteran':baseGrade(id),men:10,note:'',override:null})
+const basePrice=(u,q=u.quality)=>meta[u.id]?.prices[grades.indexOf(q)]
+const nation=r=>r.country||'DE'
+const year=r=>r.year??(r.name.startsWith('Севастополь')?1942:0)
+const roleOf=u=>meta[u.id]?.role||'manual'
+const weapons={
+ rifle:['Винтовка','24″','1','—'],smg:['Пистолет-пулемёт','12″','2','—'],lmg:['Ручной пулемёт','36″','4','—'],mg:['Станковый пулемёт','36″','6','—'],mm:['Средний миномёт','12–60″','1','HE 2″'],lm:['Лёгкий миномёт','12–36″','1','HE 1″'],hm:['Тяжёлый миномёт','12–72″','1','HE 3″'],sn:['Снайпер','36″','1','—'],at:['Противотанковое ружьё','48″','1','+2'],ac:['Лёгкая автопушка','48″','2','+2'],light:['Лёгкая ПТ-пушка','48″','1','+4'],med:['Средняя ПТ-пушка','60″','1','+5'],heavy:['Тяжёлая ПТ-пушка','72″','1','+6'],super:['Сверхтяжёлая ПТ-пушка','84″','1','+7'],h1:['Лёгкая гаубица','48″ / 30–60″','1','HE 2″'],h2:['Средняя гаубица','60″ / 36–72″','1','HE 3″'],h3:['Тяжёлая гаубица','72″ / 42–84″','1','HE 4″']}
+function profile(u){
+ const name=unitName(u),r=roleOf(u),de=meta[u.id]?.c==='DE'
+ let ids=({2:['mg'],5:['h1'],6:['ac','mg'],9:['super','h2'],10:['h2'],11:['ac','mg'],12:['med'],13:['light'],14:['h1'],17:['light','mg'],18:['mg'],19:['light'],22:['mg'],24:['h3']})[u.id]||[]
+ if(!ids.length){
+ let k=[[/Medium Mortar/,'mm'],[/Light Mortar/,'lm'],[/Heavy Mortar/,'hm'],[/Machine Gun Team|MMG Team/,'mg'],[/Sniper/,'sn'],[/Anti.tank Rifle/i,'at'],[/PaK 40|T-34.*85|34\/85|Panzer IV G|StuG III F/,'heavy'],[/34\/76|6-pdr|57 mm|Sherman 75/,'med'],[/Greyhound/,'light'],[/Type 91/,'h2'],[/Chi-Ha/,'h1'],[/Ho-Ro/,'h3']].find(([re])=>re.test(name))
+ if(k&&!/Heavy Machine/.test(name))ids=[k[1]]
+ if(r==='inf'||r==='hq')ids=[...(u.on.some(s=>/8 × ППШ/.test(s))?[]:['rifle']),...(u.on.some(s=>/MP40|SMG|ППШ/.test(s))?['smg']:[]),...(u.on.some(s=>/MG34|LMG|MG42|ДП/.test(s))?['lmg']:[])]
+ }
+ const dv=({2:7,5:9,6:7,11:7,17:8,18:7,19:7,23:7})[u.id]||(/Т-34|Sherman|Panzer IV|StuG III/.test(name)?9:/Chi-Ha/.test(name)?8:/Ho-Ro/.test(name)?7:0)
+ const tags=[dv?'Броня '+dv+'+':'',[6,11].includes(u.id)?'Recce':'',u.id===2?'12 мест':u.id===19?'8 мест':'',[2,11,19,23].includes(u.id)?'Открытый верх':'',u.id===5?'Передний сектор':'',r==='gun'||ids.some(x=>['mm','hm'].includes(x))?'Fixed':'',r==='sniper'?'Sniper':'',ids.some(x=>['mm','lm','hm'].includes(x))?'Непрямая стрельба':'',u.on.includes('Командная машина')?'Command Vehicle':''].filter(Boolean)
+ const rows=ids.map(k=>{const [label,range,num,pen]=weapons[k];return [label,range,de&&k==='lmg'?5:de&&k==='mg'?(r==='hw'?7:4):num,pen]})
+ return {tags,rows}
+}
+function card(u){
+ const {tags,rows}=profile(u)
+ return '<div class="card">'+(rows.length?'<table><thead><tr><th>Оружие</th><th>Дист.</th><th>Атак</th><th>Pen / HE</th></tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'')+(tags.length?'<div class="wrap">'+tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div>':'')+'<small>'+(rows.length?'Справочно · за одно оружие. Сверь вариант и спецправила.':'Параметры оружия не внесены. Используй заметку.')+'</small></div>'
+}
 const unitName=u=>u.id===-1?u.name:db[u.id][0]
-const cost=u=>u.override??((u.id===1?u.men*(u.quality==='Veteran'?13:10):db[u.id][3])+sum(u.on.map(k=>db[u.id][4][k])))
+const cost=u=>u.override??((u.id===1?u.men*(u.quality==='Veteran'?13:10):basePrice(u))+sum(u.on.map(k=>db[u.id][4][k])))
 const details=u=>[u.quality,u.id===1?u.men+' чел.':'',...u.on,u.override!==null?'вручную':'',u.note].filter(Boolean).join(' · ')
 const subtotal=p=>sum(p.units.map(cost)),total=r=>sum(r.ps.map(subtotal)),dice=r=>sum(r.ps.map(p=>p.units.length))
 function sample(){
@@ -67,29 +107,47 @@ function validate(r){
  for(const p of r.ps){
  if(!str(p.name)||!num(p.t,0,6)||!Array.isArray(p.units)||p.units.length>300)throw Error()
  for(const u of p.units){
- if(!num(u.id,-1,db.length-1)||!str(u.note,500)||!['Regular','Veteran','Inexperienced'].includes(u.quality)||!num(u.men,5,10)||!Array.isArray(u.on)||new Set(u.on).size!==u.on.length||!u.on.every(k=>str(k)&&Object.keys(db[u.id]?.[4]||{}).includes(k))||!(num(u.override)||u.override===null)||(u.id===-1&&(!str(u.name)||u.override===null))||(u.override===null&&u.quality!=='Regular'&&!(u.id===1&&u.quality==='Veteran')))throw Error()
+ if(!num(u.id,-1,db.length-1)||!str(u.note,500)||!['Regular','Veteran','Inexperienced'].includes(u.quality)||!num(u.men,5,10)||!Array.isArray(u.on)||new Set(u.on).size!==u.on.length||!u.on.every(k=>str(k)&&Object.keys(db[u.id]?.[4]||{}).includes(k))||!(num(u.override)||u.override===null)||(u.id===-1&&(!str(u.name)||u.override===null))||(u.override===null&&basePrice(u)==null))throw Error()
  }}
- return r
+ return validateGame(r)
 }
 function check(r){
- const a=[],nr=r.ps.filter(p=>p.t===0).length
+ let a=[],nr=r.ps.filter(p=>p.t===0).length
  if(total(r)>r.limit)a.push('Превышение лимита на '+(total(r)-r.limit)+' очк.')
- if(!nr)a.push('Добавь стрелковый взвод для стандартной структуры.')
+ if(!nr)a.push('Добавь стрелковый взвод.')
  for(let i=1;i<=5;i++)if(r.ps.filter(p=>p.t===i).length>nr)a.push(types[i]+' — не хватает стрелковых взводов.')
  r.ps.forEach((p,j)=>{
- let n=id=>p.units.filter(u=>u.id===id).length, warn=s=>a.push('№'+(j+1)+' · '+s)
+ let n=k=>p.units.filter(u=>roleOf(u)===k).length,warn=s=>a.push('№'+(j+1)+' · '+s)
  if(!p.units.length)return warn('Пустой взвод.')
  if(p.t===1){
  if(p.units.filter(u=>u.on.includes('Командная машина')).length!==1)warn('Проверь командную машину.')
- if(p.units.length<2)warn('Добавь вторую машину.')
- }else if(p.t!==6&&n(0)!==1)warn('Нужен один командир взвода.')
- if(!p.t&&(n(1)<2||n(1)>4))warn('Проверь 2–4 отделения пехоты.')
- if(p.t===3&&!p.units.some(u=>db[u.id]?.[2]===3))warn('Добавь орудие.')
- if(p.t===2&&p.units.filter(u=>db[u.id]?.[2]===2).length<2)warn('Проверь обязательные расчёты.')
- if(p.units.some(u=>u.id>0&&db[u.id][2]!==p.t)&&p.t<4)warn('Проверь соответствие юнитов типу взвода.')
+ if(n('tank')<2||n('tank')>5)warn('Проверь состав броневзвода (2–5 машин).')
+ }else if(p.t!==6&&n('hq')!==1)warn('Проверь командира взвода.')
+ if(!p.t&&(n('inf')<2||n('inf')>4))warn('Проверь 2–4 отделения пехоты.')
+ if(!p.t&&n('sniper')>1)warn('Проверь количество снайперских пар.')
+ if(p.t===3&&(n('gun')<1||n('gun')>4))warn('Проверь число орудий.')
+ if(p.t===2&&n('hw')<2)warn('Проверь обязательные расчёты.')
+ if(p.t===4||p.t===5||p.t===6)warn('Специальный взвод требует ручной проверки.')
+ for(const u of p.units){
+ const m=meta[u.id];if(!m)continue
+ if(m.c!==nation(r))warn(unitName(u)+' · другая армия')
+ if(year(r)&&(m.y>year(r)||year(r)<1943&&u.on.some(k=>k.includes('Panzerfaust'))))warn(unitName(u)+' · проверь доступность в '+year(r)+' г.')
+ if(p.t<4&&!['hq','truck','support','at','eng'].includes(m.role)&&db[u.id][2]!==p.t)warn(unitName(u)+' · проверь тип взвода')
+ if(u.on.includes('Корректировщик')&&u.quality==='Inexperienced')warn('Проверь доступность корректировщика у неопытного расчёта.')
+ }
  })
  if(r.ps.some(p=>p.units.some(u=>u.override!==null)))a.push('Есть ручные цены. Сверь их с книгой армии.')
- return a
+ return [...new Set(a)]
+}
+function setArmy(i){change(()=>{R().country=Object.keys(countries)[i];R().side=countries[nation(R())];$('query').value='';catType=-1})}
+function filterUI(){
+ $('country').innerHTML=opts(Object.values(countries),Object.keys(countries).indexOf(nation(R())))
+ $('year').value=year(R())
+}
+function review(){
+ const a=check(R()),un=R().ps.flatMap(p=>p.units).filter(u=>!meta[u.id]?.y).length
+ pop('Проверка состава',(a.length?a.map(s=>'<p>• '+esc(s)+'</p>').join(''):'<p>По реализованным проверкам замечаний нет.</p>')+
+ '<p>Без даты модели или с общим профилем · '+un+'.</p><p>Проверка частичная. Год ограничивает известные даты появления. Проверь конкретный театр, слоты, обязательные улучшения, буксировку и национальные исключения по книге армии.</p><p>Встроено '+db.length+' базовых профилей. Альтернативные варианты вооружения и некоторые цены требуют ручного ввода.</p><a href="https://github.com/kramdm/order-dice#sources" target="_blank" rel="noopener noreferrer">Источники и версии списков ↗</a>')
 }
 const key='orderdice.v1'
 let data={list:[sample()],idx:0},pi=0,ui=1,catType=-1,historyStack=[],timer,storageOK=true
@@ -101,21 +159,22 @@ function change(fn){historyStack.push(copy({data,pi,ui}));if(historyStack.length
 function back(){if(!historyStack.length)return;({data,pi,ui}=historyStack.pop());save();render()}
 function pick(i){data.idx=i;pi=0;ui=-1;save();render()}
 function addRoster(r){change(()=>{data.idx=data.list.push(r)-1;pi=0;ui=-1})}
-function fork(){let r=copy(R());r.name=r.name.slice(0,75)+' · копия';addRoster(r)}
+function fork(){let r=copy(R());delete r.turn;for(let u of r.ps.flatMap(p=>p.units))delete u.game;r.name=r.name.slice(0,75)+' · копия';addRoster(r)}
 const opts=(arr,sel)=>arr.map((s,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+esc(s)+'</option>').join('')
 function catalog(){
+ filterUI();
  $('chips').innerHTML=['Все','Пехота','Броня','Расчёты','Орудия'].map((s,i)=>'<button class="chip '+(i-1===catType?'active':'')+'" onclick="catType='+(i-1)+';catalog()">'+s+'</button>').join('')
  $('target').textContent=P()?'Добавить в №'+(pi+1)+' · '+P().name:'Сначала создай взвод'
  const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]/g,'')
  let q=norm($('query').value)
- $('cat').innerHTML=db.map(([s,d,t,b],i)=>((q?norm(s+d).includes(q):catType===-1||t===catType)?'<button class="item" onclick="addUnit('+i+')">'+icon(t)+'<span class="sp">'+s+'<small>'+d+'</small></span><span class="pts">'+b+'</span><span class="plus">+</span></button>':'')).join('')||'<div class="pad">Нет совпадений. Добавь свой юнит с ценой из книги.</div>'
+ $('cat').innerHTML=db.map(([s,d,t,b],i)=>(meta[i].c===nation(R())&&(!year(R())||meta[i].y<=year(R()))&&(q?norm(s+d).includes(q):catType===-1||t===catType)?'<button class="item" onclick="addUnit('+i+')">'+icon(t)+'<span class="sp">'+s+'<small>'+d+' · '+baseGrade(i)+'</small></span><span class="pts">'+b+'</span><span class="plus">+</span></button>':'')).join('')||'<div class="pad">Нет совпадений. Добавь свой юнит с ценой из книги.</div>'
 }
 function addUnit(id){if(!P())return platoon();change(()=>ui=P().units.push(make(id))-1);toast('Добавлено · '+unitName(U()));if(globalThis.innerWidth<=1050)$('ins').scrollIntoView({block:'start'})}
 function selectP(i){pi=i;ui=-1;render()}
-function selectU(i,j){pi=i;ui=j;render();if(globalThis.innerWidth<=1050)$('ins').scrollIntoView({block:'start'})}
+function selectU(i,j){pi=i;ui=j;render();if(innerWidth<=1050)$('ins').scrollIntoView({block:'start'})}
 function render(){
  const r=R(),v=total(r),a=check(r)
- $('identity').innerHTML='<div class="eyebrow">'+esc(r.side)+'　/　V3</div><div class="row"><h1>'+esc(r.name)+'</h1><button onclick="settings(false)" aria-label="Изменить ростер" title="Название и лимит">✎</button></div>'
+ $('identity').innerHTML='<div class="eyebrow">'+esc(countries[nation(r)])+' · '+(year(r)||'Все годы')+'　/　V3</div><div class="row"><h1>'+esc(r.name)+'</h1><button onclick="settings(false)" aria-label="Изменить ростер" title="Название и лимит">✎</button></div>'
  $('stats').innerHTML='<div><span>Очки армии</span><b>'+v+'</b><em> / '+r.limit+'</em><div class="meter"><i style="width:'+Math.min(100,v/r.limit)+'%"></i></div></div><div><span>Остаток</span><b style="color:'+(v>r.limit?'#ffae93':'#fff')+'">'+(r.limit-v)+'</b></div><div><span>Кубики</span><b>'+dice(r)+'</b></div><div><span>Взводы</span><b>'+r.ps.length+'</b></div>'
  $('switcher').innerHTML=opts(data.list.map(x=>x.name),data.idx)
  $('undo').disabled=!historyStack.length
@@ -123,7 +182,7 @@ function render(){
  $('audit').className=a.length?'bad':''
  $('warning').innerHTML=a.length?'<div class="notice">'+esc(a[0])+(a.length>1?'　<button class="sm" onclick="review()">Ещё '+(a.length-1)+'</button>':'')+'</div>':''
  $('army').innerHTML=r.ps.map((p,i)=>'<button class="item pl '+(i===pi?'current':'')+'" onclick="selectP('+i+')"><span class="number">'+String(i+1).padStart(2,'0')+'</span><span class="sp">'+esc(p.name)+'<small>'+types[p.t]+' · '+p.units.length+' куб.</small></span><b class="pts">'+subtotal(p)+'</b><span>'+(i===pi?'⌄':'›')+'</span></button>'+(i!==pi?'':p.units.map((u,j)=>'<button class="item '+(j===ui?'selected':'')+'" onclick="selectU('+i+','+j+')">'+icon(db[u.id]?.[2]??6)+'<span class="sp">'+esc(unitName(u))+'<small>'+esc(details(u))+'</small></span><span class="pts">'+cost(u)+'</span></button>').join('')+'<div class="pad row"><button class="sm" onclick="platoon(true)">Изменить взвод</button><button class="sm" onclick="findUnit()">＋ Из каталога</button></div>')).join('')||'<div class="pad">Добавь первый взвод, затем выбери юниты в каталоге.</div>'
- catalog();inspector()
+ catalog();inspector();battle()
 }
 function findUnit(){$('query').value='';catType=-1;catalog();$('query').focus();$('query').scrollIntoView({block:'center'})}
 function inspector(){
@@ -132,21 +191,21 @@ function inspector(){
  let d=db[u.id],manualPrice=u.override!==null
  $('ins').innerHTML='<div class="top"><h2>Настройка</h2><span class="number">№ '+(pi+1)+' / '+(ui+1)+'</span></div><div class="pad"><div class="row">'+icon(d?.[2]??6)+'<h3 class="sp">'+esc(unitName(u))+'</h3><b class="pts orange">'+cost(u)+' очк.</b></div><small style="margin:10px 0">'+esc(d?.[1]||'Свой профиль')+'</small>'+
  (u.id===-1?'<label>Название</label><input maxlength="100" value="'+esc(u.name)+'" onchange="if(this.value.trim())edit({name:this.value.trim()})">':'')+
- '<label>Опыт</label><select onchange="quality(this.value)">'+['Inexperienced','Regular','Veteran'].map(x=>'<option '+(x===u.quality?'selected':'')+' value="'+x+'">'+x+(x==='Regular'||(u.id===1&&x==='Veteran')||!d?'':' · ручная цена')+'</option>').join('')+'</select>'+
+ '<label>Опыт</label><select onchange="quality(this.value)">'+['Inexperienced','Regular','Veteran'].map(x=>'<option '+(x===u.quality?'selected':'')+' value="'+x+'">'+x+(basePrice(u,x)!=null?'':' · вручную')+'</option>').join('')+'</select>'+
  (u.id===1?'<label>Бойцов в отделении</label><select onchange="edit({men:+this.value})">'+[5,6,7,8,9,10].map(n=>'<option '+(n===u.men?'selected':'')+'>'+n+'</option>').join('')+'</select>':'')+
  Object.entries(d?.[4]||{}).map(([k,v],i)=>'<label class="opt"><input type="checkbox" '+(u.on.includes(k)?'checked':'')+' onchange="toggle('+i+')"><span class="sp">'+k+'</span>'+(manualPrice?'':'+'+v)+'</label>').join('')+
- '<label>Итоговая цена вручную</label><input type="number" min="0" max="99999" placeholder="Авто · '+cost(u)+'" value="'+(u.override??'')+'" onchange="price(this)"><small>'+(manualPrice?'Цена фиксирована с учётом опций. Очисти поле для авторасчёта, если он доступен.':'Заполни только для нестандартной сборки.')+'</small><label>Заметка</label><textarea rows="2" maxlength="500" placeholder="Транспорт, позывной…" onchange="edit({note:this.value})">'+esc(u.note)+'</textarea><label>Переместить во взвод</label><select onchange="move(+this.value)">'+opts(R().ps.map(p=>p.name),pi)+'</select><div class="row" style="margin-top:16px"><button class="primary sp" onclick="duplicate()">Дублировать</button><button class="bad" onclick="removeUnit()">Убрать</button></div></div>'
+ '<label>Итоговая цена вручную</label><input type="number" min="0" max="99999" placeholder="Авто · '+cost(u)+'" value="'+(u.override??'')+'" onchange="price(this)"><small>'+(manualPrice?'Цена фиксирована с учётом опций. Очисти поле для авторасчёта, если он доступен.':'Заполни только для нестандартной сборки.')+'</small>'+card(u)+'<label>Заметка</label><textarea rows="2" maxlength="500" placeholder="Транспорт, позывной…" onchange="edit({note:this.value})">'+esc(u.note)+'</textarea><label>Переместить во взвод</label><select onchange="move(+this.value)">'+opts(R().ps.map(p=>p.name),pi)+'</select><div class="row" style="margin-top:16px"><button class="primary sp" onclick="duplicate()">Дублировать</button><button class="bad" onclick="removeUnit()">Убрать</button></div></div>'
 }
 function edit(obj){change(()=>Object.assign(U(),obj))}
 function quality(q){
- if(U().id>=0&&(q==='Regular'||(q==='Veteran'&&U().id===1)))return edit({quality:q,override:null})
+ if(U().id>=0&&basePrice(U(),q)!=null)return edit({quality:q,override:null})
  let s=prompt('Укажи итоговую цену за юнит с оснащением ('+q+')')
  if(s!==null&&/^\d{1,5}$/.test(s))edit({quality:q,override:+s});else render()
 }
-function price(e){let u=U();if(!e.value&&u.id>=0&&(u.quality==='Regular'||(u.id===1&&u.quality==='Veteran')))return edit({override:null});if(/^\d{1,5}$/.test(e.value))edit({override:+e.value});else{toast('Укажи целую цену от 0 до 99999');render()}}
+function price(e){let u=U();if(!e.value&&u.id>=0&&basePrice(u)!=null)return edit({override:null});if(/^\d{1,5}$/.test(e.value))edit({override:+e.value});else{toast('Укажи целую цену от 0 до 99999');render()}}
 function toggle(i){let u=U(),k=Object.keys(db[u.id][4])[i];edit({on:u.on.includes(k)?u.on.filter(x=>x!==k):u.on.concat(k)})}
 function move(i){change(()=>{let u=P().units.splice(ui,1)[0];pi=i;ui=P().units.push(u)-1})}
-function duplicate(){change(()=>{let u=copy(U());P().units.splice(ui+1,0,u);ui++})}
+function duplicate(){change(()=>{let u=copy(U());delete u.game;P().units.splice(ui+1,0,u);ui++})}
 function removeUnit(){change(()=>{P().units.splice(ui,1);ui=-1})}
 const modal=$('modal')
 function pop(title,html,fn){
@@ -157,8 +216,8 @@ function pop(title,html,fn){
 const field=(id,s,v,num=false)=>'<label for="'+id+'">'+s+'</label><input id="'+id+'" value="'+esc(v)+'" required '+(num?'type="number" min="'+(id==='limit'?1:0)+'" max="99999"':'maxlength="100" pattern=".*\\S.*"')+'>'
 function settings(fresh){
  let r=fresh?{name:'Новый ростер',side:'Германия · EW',limit:1250,ps:[]}:R()
- pop(fresh?'Новый ростер':'Настройки ростера',field('nm','Название',r.name)+field('side','Армия и период (подпись)',r.side)+field('limit','Лимит очков',r.limit,true)+'<p><small>Каталог содержит часть профилей Германии. Для других армий используй свои юниты.</small></p>'+(fresh?'<button type="button" onclick="modal.close();addRoster(sample())">Загрузить пример на 3000</button>':'<button type="button" class="bad" onclick="dropRoster()">Удалить ростер</button>'),()=>{
- let obj={name:$('nm').value.trim(),side:$('side').value.trim(),limit:+$('limit').value}
+ pop(fresh?'Новый ростер':'Настройки ростера',field('nm','Название',r.name)+'<label>Армия</label><select id="side">'+opts(Object.values(countries),Object.keys(countries).indexOf(nation(r)))+'</select>'+field('limit','Лимит очков',r.limit,true)+'<p><small>Смена армии меняет каталог и сохраняет добавленные юниты. Год можно выбрать в каталоге.</small></p>'+(fresh?'<button type="button" onclick="modal.close();addRoster(sample())">Загрузить пример на 3000</button>':'<button type="button" class="bad" onclick="dropRoster()">Удалить ростер</button>'),()=>{
+ let obj={name:$('nm').value.trim(),side:Object.values(countries)[+$('side').value],country:Object.keys(countries)[+$('side').value],limit:+$('limit').value}
  if(fresh)addRoster({...obj,ps:[{t:0,name:'Стрелковый взвод',units:[]}]});else change(()=>Object.assign(r,obj))
  })
 }
@@ -172,14 +231,84 @@ function manual(){
  if(!P())return platoon()
  pop('Свой юнит',field('nm','Название','')+field('pr','Цена с оснащением','',true),()=>change(()=>ui=P().units.push({...make(-1),name:$('nm').value.trim(),override:+$('pr').value})-1))
 }
-function review(){let a=check(R());pop('Базовая проверка',(a.length?a.map(s=>'<p>• '+esc(s)+'</p>').join(''):'<p>Замечаний по базовым проверкам нет.</p>')+'<p>Проверяются лимит, число взводов и часть обязательных слотов. Эпоха, транспорт, буксировка, специальные правила и все ограничения селекторов требуют ручной сверки.</p>')}
+const orders=['Без приказа','Fire · Огонь','Advance · Движение','Run · Бег','Ambush · Засада','Rally · Сбор','Down · Залечь']
+let playing=false
+function emptyState(){return {pins:0,lost:0,out:false,order:0}}
+function validateGame(r){
+ if(r.country!==undefined&&(!Object.hasOwn(countries,r.country)||typeof r.country!=='string'))throw Error()
+ if(r.year!==undefined&&![0,1939,1940,1941,1942,1943,1944,1945].includes(r.year))throw Error()
+ if(r.turn!==undefined&&(!Number.isInteger(r.turn)||r.turn<1||r.turn>999))throw Error()
+ for(const u of r.ps.flatMap(p=>p.units))if(u.game!==undefined){
+ const g=u.game
+ if(typeof g.out!=='boolean'||![g.pins,g.lost,g.order].every(x=>Number.isInteger(x)&&x>=0&&x<=99)||g.order>=orders.length)throw Error()
+ }
+ return r
+}
+function mode(){playing=!playing;render();window.scrollTo(0,0)}
+function affect(i,j,k,v){
+ change(()=>{let u=R().ps[i].units[j],g=u.game??=emptyState()
+ if(k==='out')g.out=!g.out
+ else if(k==='order')g.order=v
+ else g[k]=Math.max(0,Math.min(99,g[k]+v))
+ })
+}
+function nextTurn(reset){
+ if(!confirm(reset?'Начать партию заново? Состав сохранится.':'Следующий ход? Приказы сбросятся. Пины и потери останутся.'))return
+ change(()=>{R().turn=reset?1:Math.min(999,(R().turn||1)+1);for(const u of R().ps.flatMap(p=>p.units)){if(reset)delete u.game;else if(u.game)u.game.order=0}})
+}
+function battle(){
+ $('work').hidden=playing;$('battle').hidden=!playing;$('play').textContent=playing?'← Конструктор':'▶ В бой'
+ if(!playing)return
+ const r=R(),live=r.ps.flatMap(p=>p.units).filter(u=>!u.game?.out)
+ let html='<div class="tools"><h2>Ход '+(r.turn||1)+'</h2><span>В строю · '+live.length+' / '+dice(r)+'　 Без приказа · '+live.filter(u=>!u.game?.order).length+'</span><span class="sp"></span><button onclick="nextTurn(true)">Сбросить бой</button><button class="primary" onclick="nextTurn(false)">Следующий ход →</button></div>'
+ r.ps.forEach((p,i)=>{
+ html+='<section style="margin-bottom:14px"><div class="top pl"><h3>'+esc(p.name)+'</h3><span>'+p.units.filter(u=>!u.game?.out).length+' куб.</span></div>'
+ p.units.forEach((u,j)=>{
+ let g=u.game||emptyState(),step=(k,label)=>'<div class="counter"><button aria-label="Уменьшить '+label+'" onclick="affect('+i+','+j+',\''+k+'\',-1)">−</button><span>'+label+' '+g[k]+'</span><button aria-label="Увеличить '+label+'" onclick="affect('+i+','+j+',\''+k+'\',1)">+</button></div>'
+ html+='<div class="battleRow '+(g.out?'out':'')+'"><details><summary>'+esc(unitName(u))+' · '+(j+1)+'</summary><small>'+esc(details(u))+'</small>'+card(u)+'</details><select aria-label="Приказ" '+(g.out?'disabled':'')+' onchange="affect('+i+','+j+',\'order\',+this.value)">'+opts(orders,g.order)+'</select>'+step('pins','Пины')+step('lost','Потери')+'<button class="sm" onclick="affect('+i+','+j+',\'out\')">'+(g.out?'Вернуть':'Выбыл')+'</button></div>'
+ })
+ html+='</section>'})
+ $('battle').innerHTML=html
+}
+function stripped(r){let a=copy(r);delete a.turn;for(const u of a.ps.flatMap(p=>p.units)){delete u.game;u.note=''}return a}
+async function encodeList(r){
+ let bytes=new TextEncoder().encode(JSON.stringify(stripped(r)))
+ if(bytes.length>1000000)throw Error()
+ let compressed=await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+ if(compressed.byteLength>11000)throw Error()
+ return btoa(String.fromCharCode(...new Uint8Array(compressed))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+}
+async function decodeList(raw){
+ if(!/^[a-zA-Z0-9_-]{1,16000}$/.test(raw))throw Error()
+ const bytes=Uint8Array.from(atob(raw.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ let reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader()
+ let parts=[],size=0
+ for(;;){let {value,done}=await reader.read();if(done)break;size+=value.length;if(size>1000000){await reader.cancel();throw Error()}parts.push(value)}
+ return validate(JSON.parse(await new Blob(parts).text()))
+}
+async function share(){
+ try{
+ const url=(location.protocol==='https:'?location.origin+location.pathname:'https://kramdm.github.io/order-dice/')+'#roster5='+await encodeList(R())
+ pop('Ссылка на ростер','<p>Любой, у кого есть ссылка, увидит состав и название. Заметки и ход партии исключены. Данные находятся в самой ссылке.</p><textarea rows="4" readonly id="send">'+esc(url)+'</textarea><button class="primary wide" type="button" onclick="copyURL()">Копировать ссылку</button>')
+ }catch{toast('Ссылка недоступна. Используй экспорт JSON.')}
+}
+async function copyURL(){try{await navigator.clipboard.writeText($('send').value);modal.close();toast('Ссылка скопирована')}catch{$('send').select()}}
+async function receive(){
+ let hash=location.hash
+ if(!hash.startsWith('#roster5='))return
+ try{
+ let r=await decodeList(hash.slice(9))
+ pop('Открыть состав?', '<p><b>'+esc(r.name)+'</b></p><p>'+esc(r.side)+' · '+total(r)+' очк. · '+dice(r)+' куб.</p><p>Ростер добавится отдельной копией.</p>',()=>{playing=false;addRoster(r)})
+ }catch{toast('Не удалось прочитать ссылку. Проверь её целиком.')}
+ try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+}
 function textList(){
  const r=R()
- return [r.name,r.side+' · Bolt Action V3',total(r)+' / '+r.limit+' очк. · '+dice(r)+' куб.',...r.ps.map((p,i)=>'\n'+(i+1)+'. '+p.name+' — '+subtotal(p)+' очк.\n'+p.units.map(u=>'  '+cost(u)+'  '+unitName(u)+'  /  '+details(u)).join('\n'))].join('\n')
+ return [r.name,countries[nation(r)]+' · '+(year(r)||'Все годы')+' · Bolt Action V3',total(r)+' / '+r.limit+' очк. · '+dice(r)+' куб.',...r.ps.map((p,i)=>'\n'+(i+1)+'. '+p.name+' — '+subtotal(p)+' очк.\n'+p.units.map(u=>'  '+cost(u)+'  '+unitName(u)+'  /  '+details(u)).join('\n'))].join('\n')
 }
 function download(fmt){
  const json=fmt==='json',a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([json?JSON.stringify({format:'orderdice-1',roster:R()},null,2):textList()],{type:json?'application/json':'text/plain;charset=utf-8'}))
+ a.href=URL.createObjectURL(new Blob([json?JSON.stringify({format:'orderdice-5',roster:R()},null,2):textList()],{type:json?'application/json':'text/plain;charset=utf-8'}))
  a.download=R().name.replace(/[^a-zа-яё0-9_-]+/gi,'_')+'.'+fmt;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function exportsMenu(){pop('Экспорт ростера','<p>JSON сохраняет настройки для дальнейшего редактирования. Текст можно отправить сопернику.</p><div class="wrap"><button type="button" onclick="download(\'json\')">↓ JSON</button><button type="button" onclick="download(\'txt\')">↓ Текст</button><button type="button" onclick="printList()">Печать / PDF</button><button type="button" onclick="copyList()">Копировать</button></div><p><textarea id="preview" readonly rows="10">'+esc(textList())+'</textarea></p>')}
@@ -188,8 +317,9 @@ function printList(){$('paper').textContent=textList();modal.close();window.prin
 function openFile(){$('file').value='';$('file').click()}
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return
- try{if(f.size>5000000)throw Error();let v=JSON.parse(await f.text());if(v.format!=='orderdice-1')throw Error();addRoster(validate(v.roster));toast('Ростер импортирован')}catch{toast('Нужен корректный JSON Order Dice v1')}
+ try{if(f.size>5000000)throw Error();let v=JSON.parse(await f.text());if(!['orderdice-1','orderdice-5'].includes(v.format))throw Error();addRoster(validate(v.roster));toast('Ростер импортирован')}catch{toast('Нужен корректный JSON Order Dice v1')}
 }
 $('wheels').innerHTML=Array.from({length:6},(_,i)=>'<circle cx="'+(85+i*30)+'" cy="107" r="12"/><circle cx="'+(85+i*30)+'" cy="107" r="5"/>').join('')
 save();render()
+if(typeof window!=='undefined'){window.addEventListener('hashchange',receive);receive()}
 </script></html>
