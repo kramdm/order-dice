@@ -1,0 +1,195 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order Dice · Bolt Action V3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeefe9;color:#202e2a;font:14px/1.45 "Segoe UI",Arial,sans-serif;--g:#164e42;--l:#dde1d9;--a:#c54c20}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #ccd3cb;border-radius:7px;padding:9px 12px;min-width:0}button,select{cursor:pointer}button{font-weight:600;transition:.12s}button:hover{background:#e7eee7;border-color:#77a092}button:disabled{opacity:.5;cursor:default}input:focus,button:focus-visible,textarea:focus,select:focus{outline:2px solid #df8851}header,.row,.item,.top,.metrics,.tools{display:flex;align-items:center;gap:10px}header{padding:14px 3%;background:#fcfcf8;border-bottom:1px solid var(--l)}.logo{font:900 21px Arial;letter-spacing:-1px}.sp{flex:1}.primary{background:var(--g);border-color:var(--g);color:white}.primary:hover{background:#256758}main{max-width:1640px;margin:auto;padding:20px 3%}.hero{position:relative;overflow:hidden;background:#163e36;color:#fff;padding:24px 28px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#163e36 20%,transparent 50%,#163e36 77%),repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 28px),repeating-linear-gradient(#ffffff12 0 1px,transparent 1px 28px)}.hero>div{z-index:1}.tank{position:absolute;left:31%;width:32%;max-height:140px;opacity:.45}.eyebrow,small,.pts,.number{font:600 12px/1.5 Consolas,monospace;letter-spacing:.4px}.eyebrow{color:#afe0ca;letter-spacing:1.6px;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.25vw,37px);letter-spacing:-1px;overflow-wrap:anywhere}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:15px}.hero button{background:transparent;border:0;color:#c6dfd7;padding:4px}.metrics{gap:24px}.metrics b{font:700 29px Consolas,monospace}.metrics span{display:block;color:#ccded6;font-size:12px}.metrics em{font:16px Consolas;color:#b5d3c7}.meter{height:5px;margin-top:7px;background:#ffffff40;border-radius:4px;overflow:hidden}.meter i{display:block;background:#f5ae6d;height:100%}.tools{padding:14px 0;flex-wrap:wrap}.tools button{padding:6px 11px}.muted,small{color:#67736e}small{display:block;letter-spacing:0;font:12px/1.5 "Segoe UI",sans-serif}.bad{color:#b33f1b}.grid{display:grid;grid-template-columns:minmax(270px, .95fr) minmax(380px,1.55fr) minmax(285px,1fr);gap:16px;align-items:start}section,aside{background:#fff;border:1px solid var(--l);border-radius:12px;overflow:hidden}aside{position:sticky;top:10px;max-height:calc(100vh - 22px);overflow:auto;scrollbar-width:thin}.top{padding:17px;border-bottom:1px solid var(--l);justify-content:space-between}.pad{padding:16px}.wide{width:100%}.item{width:100%;border:0;text-align:left;border-bottom:1px solid #e6e9e3;border-radius:0;padding:12px 15px;font-weight:600;overflow-wrap:anywhere}.item .sp{min-width:0}.item small{font-weight:400;margin-top:2px}.pts{font-size:14px;color:var(--g);white-space:nowrap}.plus{color:var(--g);font-size:20px;background:#eef3ee;border-radius:6px;width:28px;text-align:center}.num,.number{color:#687671}.number{border:1px solid #c9d0c7;padding:2px 5px;border-radius:4px}.pl{background:#f6f7f3}.pl.current{background:#deebe4;color:var(--g)}.selected{background:#fff4e9;box-shadow:inset 4px 0 #dc682f}.chip{font-size:12px;border:0;background:#eef1ec;padding:6px 9px}.active{background:var(--g)!important;color:white}.wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.symbol{width:34px;height:32px;background:#eef2ec;display:grid;place-items:center;color:var(--g);border-radius:6px}.symbol svg{width:24px}.ins label,dialog label{display:block;margin:13px 0 5px;color:#52645c;font-weight:600;font-size:13px}.ins input:not([type=checkbox]),dialog input,select,textarea{width:100%}input[type=checkbox]{width:17px;height:17px;accent-color:var(--g)}.ins .opt{display:flex;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--l);margin:0}.ins textarea{resize:vertical}.orange{color:var(--a)}.footer{padding:16px 0;font-size:12px;color:#66736b}dialog{width:min(440px,95vw);border:0;padding:23px;border-radius:12px;color:inherit}dialog::backdrop{background:#102c26a1}.notice{background:#fff4df;padding:14px;border-radius:8px;margin-bottom:12px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142e26;color:white;padding:12px 18px;border-radius:8px;z-index:4}#paper{display:none}#cat{max-height:64vh;overflow:auto;scrollbar-width:thin}.tools select{max-width:230px}.sm{font-size:12px;padding:6px 9px}.hide{display:none}dialog p{margin:10px 0}button svg{flex-shrink:0}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1.35fr}.ins{grid-column:1/-1;position:static;max-height:none}.tank{display:none}.hero{padding:20px}.metrics{gap:16px}.tools select{max-width:180px}}
+@media(max-width:720px){.grid{display:flex;flex-direction:column}.grid>*{width:100%;position:static;max-height:none}header{flex-wrap:wrap;gap:6px}header button{padding:7px;font-size:12px}.logo{font-size:17px}header .muted,#status{display:none}.metrics{gap:12px;justify-content:space-between;width:100%}.metrics b{font-size:23px}.metrics em{font-size:13px}.hero{gap:14px}.tools{gap:6px}.sp:empty{display:none}.tools select{max-width:100%}#cat{max-height:235px}.item{padding:10px}main{padding:10px}.ins{order:1}section{order:2}.tank{display:block;left:55%;width:52%;opacity:.18;top:0}}
+@media print{body>*{display:none!important}#paper{display:block!important;white-space:pre-wrap;font:11pt/1.5 Arial}body{background:white}}
+</style>
+<header><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#164e42"/><g fill="#fff"><circle cx="9" cy="9" r="2.5"/><circle cx="23" cy="23" r="2.5"/><circle cx="23" cy="9" r="2.5"/><circle cx="9" cy="23" r="2.5"/></g><circle cx="16" cy="16" r="3" fill="#ffa16d"/></svg><strong class="logo">ORDER DICE</strong><span class="muted">/　Bolt Action V3</span><div class="sp"></div><button onclick="openFile()">Импорт</button><button onclick="exportsMenu()">Экспорт ↗</button><button class="primary" onclick="settings(true)">＋ Ростер</button></header>
+<main><div class="hero"><svg class="tank" viewBox="0 0 400 140" fill="none" stroke="#acd4c1" stroke-width="1.6"><path d="M25 93h264l-34 32H60zM24 88l16-21h210l39 14v7H24zm34-21 18-28h107l37 28M92 38V28h43v10M76 39l-2-35M46 70l-20 7v7m181-27h67v-9l-79-3-15-9m94 14h107v5H274M100 46h32v14h-32zM145 46h17v8h-17zM86 67v-9M53 95l21 25h169l28-25zm-24 7h-9m267 0h17"/><g id="wheels"></g><path stroke-dasharray="4 6" d="M9 131h380M318 6v120M10 51h58"/></svg><div id="identity"></div><div class="metrics" id="stats"></div></div>
+<div class="tools"><select id="switcher" aria-label="Мои ростеры" onchange="pick(+this.value)"></select><button onclick="fork()">Копия</button><button id="undo" onclick="back()">↶ Отменить</button><span class="sp"></span><small id="status"></small><button id="audit" onclick="review()"></button></div>
+<div id="warning"></div>
+<div class="grid"><aside><div class="top"><h2>Каталог</h2><button class="sm" onclick="manual()">＋ Свой юнит</button></div><div class="pad"><input class="wide" type="search" id="query" placeholder="Поиск · leFH, 105, гаубица…" aria-label="Поиск юнитов" oninput="catalog()"><div class="wrap" id="chips"></div><small id="target" style="margin-top:12px"></small></div><div id="cat"></div></aside>
+<section><div class="top"><h2>Состав армии</h2><button class="primary sm" onclick="platoon()">＋ Взвод</button></div><div id="army"></div></section>
+<aside class="ins" id="ins"></aside></div>
+<div class="footer">Order Dice · Независимый конструктор для Bolt Action V3. Стартовый каталог Германии, 1942. Сверяй очки и ограничения с книгой армии и условиями игры.</div></main>
+<dialog id="modal"></dialog><input hidden id="file" type="file" accept=".json,application/json"><div id="toast" hidden></div><pre id="paper"></pre>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),copy=x=>JSON.parse(JSON.stringify(x)),sum=a=>a.reduce((x,y)=>x+y,0)
+const types=['Стрелковый','Бронетехника','Тяжёлое оружие','Артиллерия','Инженерный','Разведка','Свой взвод']
+const icons=['M3 6h18v12H3zM3 6l18 12M3 18L21 6','M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM12 12h10','M12 20V4m-5 5 5-5 5 5M6 15h12','M4 17h16M12 17l8-13M5 17l7-6M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0','M5 18V6h14v12M12 6v12','M3 6h18v12H3zM3 18L21 6','M4 12h16M12 4v16']
+const icon=i=>'<span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="'+icons[i]+'"/></svg></span>'
+// Name, search terms, recommended platoon, cost in default configuration, available options.
+const cmd={'Командная машина':10},spot={'Корректировщик':10}
+const db=[
+['Platoon Commander','Командир взвода офицер MP40',0,30,{'MP40':4}],
+['Heer Infantry Squad','Пехота Вермахт отделение MG34 Карабин',0,100,{'MP40 у командира':4,'MG34 / LMG':15}],
+['Sd.Kfz. 251/1','Hanomag БТР транспорт 12 мест MMG',0,62],
+['Sniper Team','Снайперская пара',0,52],
+['Artillery Forward Observer','Передовой артнаблюдатель',0,75],
+['StuG III Ausf. D/E','Штуг САУ лёгкая гаубица 75 мм',1,155,cmd],
+['Sd.Kfz. 231 8-Rad','Бронеавтомобиль разведка Recce',1,95,cmd],
+['Medium Mortar','Средний миномёт 81 мм',2,45,spot],
+['MMG Team','Станковый пулемёт MG34',2,50],
+['8,8 cm FlaK 36','88mm зенитка ПТО Flak 36 AA AT',3,190,spot],
+['10,5 cm leFH 18','105 мм гаубица Medium Artillery',3,90,spot],
+['Sd.Kfz. 222','Бронеавтомобиль разведка Recce',1,90,cmd],
+['5 cm PaK 38','50 мм средняя ПТО',3,70],
+['3,7 cm PaK 36','37 мм лёгкая ПТО',3,50],
+['Light Artillery','Лёгкая гаубица',3,50],
+['Light Mortar','Лёгкий миномёт 50 мм',2,30],
+['Anti-tank Rifle Team','Противотанковое ружьё ПТР',2,25],
+['Panzer III Ausf. E/F','Танк Pz III',1,135,cmd],
+['Panzer I Ausf. A/B','Танк Pz I',1,70,cmd],
+['Sd.Kfz. 251/10','Командный БТР 8 мест',0,103],
+['Kübelwagen','Лёгкая машина транспорт',0,18],
+['Medic','Санитар медик',0,23],
+['Motorcycle with MMG','Мотоцикл с коляской',1,45,cmd],
+['Sd.Kfz. 250/1','Бронетранспортёр БТР',0,55],
+['15 cm sIG 33 auf Pz I','Самоходная тяжёлая гаубица 150 мм',1,175,cmd]
+]
+const make=(id,on=false)=>({id,on:on?Object.keys(db[id][4]||{}):[],quality:id===1&&on?'Veteran':'Regular',men:10,note:'',override:null})
+const unitName=u=>u.id===-1?u.name:db[u.id][0]
+const cost=u=>u.override??((u.id===1?u.men*(u.quality==='Veteran'?13:10):db[u.id][3])+sum(u.on.map(k=>db[u.id][4][k])))
+const details=u=>[u.quality,u.id===1?u.men+' чел.':'',...u.on,u.override!==null?'вручную':'',u.note].filter(Boolean).join(' · ')
+const subtotal=p=>sum(p.units.map(cost)),total=r=>sum(r.ps.map(subtotal)),dice=r=>sum(r.ps.map(p=>p.units.length))
+function sample(){
+ const group=(t,name,seq)=>({t,name,units:seq.map(i=>make(i,true))})
+ const r={name:'Севастополь · 1942',side:'Германия · EW',limit:3000,ps:[
+ group(0,'Механизированная пехота',[0,1,1,1,1,2,2,2,4]), group(1,'Бронетехника',[5,5,6]),
+ group(0,'Пехота закрепления',[0,1,1,1,1,3]),group(2,'Тяжёлое оружие',[0,7,7,8,8]),
+ group(3,'Артиллерия I',[0,9,10,10]),group(3,'Артиллерия II',[0,9,10])]}
+ r.ps[1].units[1].on=[];r.ps[1].units[2].on=[];return r
+}
+function validate(r){
+ const str=(x,n=200)=>typeof x==='string'&&x.length<=n, num=(x,min=0,max=99999)=>Number.isInteger(x)&&x>=min&&x<=max
+ if(!r||!str(r.name)||!str(r.side)||!num(r.limit,1)||!Array.isArray(r.ps)||r.ps.length>100)throw Error()
+ for(const p of r.ps){
+ if(!str(p.name)||!num(p.t,0,6)||!Array.isArray(p.units)||p.units.length>300)throw Error()
+ for(const u of p.units){
+ if(!num(u.id,-1,db.length-1)||!str(u.note,500)||!['Regular','Veteran','Inexperienced'].includes(u.quality)||!num(u.men,5,10)||!Array.isArray(u.on)||new Set(u.on).size!==u.on.length||!u.on.every(k=>str(k)&&Object.keys(db[u.id]?.[4]||{}).includes(k))||!(num(u.override)||u.override===null)||(u.id===-1&&(!str(u.name)||u.override===null))||(u.override===null&&u.quality!=='Regular'&&!(u.id===1&&u.quality==='Veteran')))throw Error()
+ }}
+ return r
+}
+function check(r){
+ const a=[],nr=r.ps.filter(p=>p.t===0).length
+ if(total(r)>r.limit)a.push('Превышение лимита на '+(total(r)-r.limit)+' очк.')
+ if(!nr)a.push('Добавь стрелковый взвод для стандартной структуры.')
+ for(let i=1;i<=5;i++)if(r.ps.filter(p=>p.t===i).length>nr)a.push(types[i]+' — не хватает стрелковых взводов.')
+ r.ps.forEach((p,j)=>{
+ let n=id=>p.units.filter(u=>u.id===id).length, warn=s=>a.push('№'+(j+1)+' · '+s)
+ if(!p.units.length)return warn('Пустой взвод.')
+ if(p.t===1){
+ if(p.units.filter(u=>u.on.includes('Командная машина')).length!==1)warn('Проверь командную машину.')
+ if(p.units.length<2)warn('Добавь вторую машину.')
+ }else if(p.t!==6&&n(0)!==1)warn('Нужен один командир взвода.')
+ if(!p.t&&(n(1)<2||n(1)>4))warn('Проверь 2–4 отделения пехоты.')
+ if(p.t===3&&!p.units.some(u=>db[u.id]?.[2]===3))warn('Добавь орудие.')
+ if(p.t===2&&p.units.filter(u=>db[u.id]?.[2]===2).length<2)warn('Проверь обязательные расчёты.')
+ if(p.units.some(u=>u.id>0&&db[u.id][2]!==p.t)&&p.t<4)warn('Проверь соответствие юнитов типу взвода.')
+ })
+ if(r.ps.some(p=>p.units.some(u=>u.override!==null)))a.push('Есть ручные цены. Сверь их с книгой армии.')
+ return a
+}
+const key='orderdice.v1'
+let data={list:[sample()],idx:0},pi=0,ui=1,catType=-1,historyStack=[],timer,storageOK=true
+try{let old=JSON.parse(localStorage.getItem(key));if(old&&Array.isArray(old.list)&&old.list[old.idx]){old.list.forEach(validate);data=old;ui=-1}}catch{storageOK=false}
+const R=()=>data.list[data.idx],P=()=>R().ps[pi],U=()=>P()?.units[ui]
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2600)}
+function save(){try{if(storageOK)localStorage.setItem(key,JSON.stringify(data))}catch{storageOK=false}$('status').textContent=storageOK?'✓ Сохранено на устройстве':'Не сохранено · экспортируй JSON'}
+function change(fn){historyStack.push(copy({data,pi,ui}));if(historyStack.length>35)historyStack.shift();fn();save();render()}
+function back(){if(!historyStack.length)return;({data,pi,ui}=historyStack.pop());save();render()}
+function pick(i){data.idx=i;pi=0;ui=-1;save();render()}
+function addRoster(r){change(()=>{data.idx=data.list.push(r)-1;pi=0;ui=-1})}
+function fork(){let r=copy(R());r.name=r.name.slice(0,75)+' · копия';addRoster(r)}
+const opts=(arr,sel)=>arr.map((s,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+esc(s)+'</option>').join('')
+function catalog(){
+ $('chips').innerHTML=['Все','Пехота','Броня','Расчёты','Орудия'].map((s,i)=>'<button class="chip '+(i-1===catType?'active':'')+'" onclick="catType='+(i-1)+';catalog()">'+s+'</button>').join('')
+ $('target').textContent=P()?'Добавить в №'+(pi+1)+' · '+P().name:'Сначала создай взвод'
+ const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]/g,'')
+ let q=norm($('query').value)
+ $('cat').innerHTML=db.map(([s,d,t,b],i)=>((q?norm(s+d).includes(q):catType===-1||t===catType)?'<button class="item" onclick="addUnit('+i+')">'+icon(t)+'<span class="sp">'+s+'<small>'+d+'</small></span><span class="pts">'+b+'</span><span class="plus">+</span></button>':'')).join('')||'<div class="pad">Нет совпадений. Добавь свой юнит с ценой из книги.</div>'
+}
+function addUnit(id){if(!P())return platoon();change(()=>ui=P().units.push(make(id))-1);toast('Добавлено · '+unitName(U()))}
+function selectP(i){pi=i;ui=-1;render()}
+function selectU(i,j){pi=i;ui=j;render();if(innerWidth<=1050)$('ins').scrollIntoView({block:'start'})}
+function render(){
+ const r=R(),v=total(r),a=check(r)
+ $('identity').innerHTML='<div class="eyebrow">'+esc(r.side)+'　/　V3</div><div class="row"><h1>'+esc(r.name)+'</h1><button onclick="settings(false)" aria-label="Изменить ростер" title="Название и лимит">✎</button></div>'
+ $('stats').innerHTML='<div><span>Очки армии</span><b>'+v+'</b><em> / '+r.limit+'</em><div class="meter"><i style="width:'+Math.min(100,v/r.limit)+'%"></i></div></div><div><span>Остаток</span><b style="color:'+(v>r.limit?'#ffae93':'#fff')+'">'+(r.limit-v)+'</b></div><div><span>Кубики</span><b>'+dice(r)+'</b></div><div><span>Взводы</span><b>'+r.ps.length+'</b></div>'
+ $('switcher').innerHTML=opts(data.list.map(x=>x.name),data.idx)
+ $('undo').disabled=!historyStack.length
+ $('audit').textContent=a.length?'Проверить · '+a.length:'Проверка состава'
+ $('audit').className=a.length?'bad':''
+ $('warning').innerHTML=a.length?'<div class="notice">'+esc(a[0])+(a.length>1?'　<button class="sm" onclick="review()">Ещё '+(a.length-1)+'</button>':'')+'</div>':''
+ $('army').innerHTML=r.ps.map((p,i)=>'<button class="item pl '+(i===pi?'current':'')+'" onclick="selectP('+i+')"><span class="number">'+String(i+1).padStart(2,'0')+'</span><span class="sp">'+esc(p.name)+'<small>'+types[p.t]+' · '+p.units.length+' куб.</small></span><b class="pts">'+subtotal(p)+'</b><span>'+(i===pi?'⌄':'›')+'</span></button>'+(i!==pi?'':p.units.map((u,j)=>'<button class="item '+(j===ui?'selected':'')+'" onclick="selectU('+i+','+j+')">'+icon(db[u.id]?.[2]??6)+'<span class="sp">'+esc(unitName(u))+'<small>'+esc(details(u))+'</small></span><span class="pts">'+cost(u)+'</span></button>').join('')+'<div class="pad row"><button class="sm" onclick="platoon(true)">Изменить взвод</button><button class="sm" onclick="findUnit()">＋ Из каталога</button></div>')).join('')||'<div class="pad">Добавь первый взвод, затем выбери юниты в каталоге.</div>'
+ catalog();inspector()
+}
+function findUnit(){$('query').value='';catType=-1;catalog();$('query').focus();$('query').scrollIntoView({block:'center'})}
+function inspector(){
+ let u=U(),p=P()
+ if(!u){$('ins').innerHTML='<div class="pad"><h2>'+esc(p?.name||'Начни со взвода')+'</h2><p style="margin:12px 0">Выбери юнит в составе для настройки или добавь его из каталога.</p><button class="primary" onclick="'+(p?'findUnit()':'platoon()')+'">'+(p?'Открыть каталог':'＋ Взвод')+'</button></div>';return}
+ let d=db[u.id],manualPrice=u.override!==null
+ $('ins').innerHTML='<div class="top"><h2>Настройка</h2><span class="number">№ '+(pi+1)+' / '+(ui+1)+'</span></div><div class="pad"><div class="row">'+icon(d?.[2]??6)+'<h3 class="sp">'+esc(unitName(u))+'</h3><b class="pts orange">'+cost(u)+' очк.</b></div><small style="margin:10px 0">'+esc(d?.[1]||'Свой профиль')+'</small>'+
+ (u.id===-1?'<label>Название</label><input maxlength="100" value="'+esc(u.name)+'" onchange="if(this.value.trim())edit({name:this.value.trim()})">':'')+
+ '<label>Опыт</label><select onchange="quality(this.value)">'+['Inexperienced','Regular','Veteran'].map(x=>'<option '+(x===u.quality?'selected':'')+' value="'+x+'">'+x+(x==='Regular'||(u.id===1&&x==='Veteran')||!d?'':' · ручная цена')+'</option>').join('')+'</select>'+
+ (u.id===1?'<label>Бойцов в отделении</label><select onchange="edit({men:+this.value})">'+[5,6,7,8,9,10].map(n=>'<option '+(n===u.men?'selected':'')+'>'+n+'</option>').join('')+'</select>':'')+
+ Object.entries(d?.[4]||{}).map(([k,v],i)=>'<label class="opt"><input type="checkbox" '+(u.on.includes(k)?'checked':'')+' onchange="toggle('+i+')"><span class="sp">'+k+'</span>'+(manualPrice?'':'+'+v)+'</label>').join('')+
+ '<label>Итоговая цена вручную</label><input type="number" min="0" max="99999" placeholder="Авто · '+cost(u)+'" value="'+(u.override??'')+'" onchange="price(this)"><small>'+(manualPrice?'Цена фиксирована с учётом опций. Очисти поле для авторасчёта, если он доступен.':'Заполни только для нестандартной сборки.')+'</small><label>Заметка</label><textarea rows="2" maxlength="500" placeholder="Транспорт, позывной…" onchange="edit({note:this.value})">'+esc(u.note)+'</textarea><label>Переместить во взвод</label><select onchange="move(+this.value)">'+opts(R().ps.map(p=>p.name),pi)+'</select><div class="row" style="margin-top:16px"><button class="primary sp" onclick="duplicate()">Дублировать</button><button class="bad" onclick="removeUnit()">Убрать</button></div></div>'
+}
+function edit(obj){change(()=>Object.assign(U(),obj))}
+function quality(q){
+ if(U().id>=0&&(q==='Regular'||(q==='Veteran'&&U().id===1)))return edit({quality:q,override:null})
+ let s=prompt('Укажи итоговую цену за юнит с оснащением ('+q+')')
+ if(s!==null&&/^\d{1,5}$/.test(s))edit({quality:q,override:+s});else render()
+}
+function price(e){let u=U();if(!e.value&&u.id>=0&&(u.quality==='Regular'||(u.id===1&&u.quality==='Veteran')))return edit({override:null});if(/^\d{1,5}$/.test(e.value))edit({override:+e.value});else{toast('Укажи целую цену от 0 до 99999');render()}}
+function toggle(i){let u=U(),k=Object.keys(db[u.id][4])[i];edit({on:u.on.includes(k)?u.on.filter(x=>x!==k):u.on.concat(k)})}
+function move(i){change(()=>{let u=P().units.splice(ui,1)[0];pi=i;ui=P().units.push(u)-1})}
+function duplicate(){change(()=>{let u=copy(U());P().units.splice(ui+1,0,u);ui++})}
+function removeUnit(){change(()=>{P().units.splice(ui,1);ui=-1})}
+const modal=$('modal')
+function pop(title,html,fn){
+ modal.innerHTML='<div class="row"><h2 class="sp">'+title+'</h2><button class="sm" aria-label="Закрыть" onclick="modal.close()">✕</button></div><form id="entry">'+html+(fn?'<button class="primary wide" style="margin-top:20px">Сохранить</button>':'')+'</form>'
+ $('entry').onsubmit=e=>{e.preventDefault();if(fn){fn();modal.close()}}
+ if(!modal.open)modal.showModal()
+}
+const field=(id,s,v,num=false)=>'<label for="'+id+'">'+s+'</label><input id="'+id+'" value="'+esc(v)+'" required '+(num?'type="number" min="'+(id==='limit'?1:0)+'" max="99999"':'maxlength="100" pattern=".*\\S.*"')+'>'
+function settings(fresh){
+ let r=fresh?{name:'Новый ростер',side:'Германия · EW',limit:1250,ps:[]}:R()
+ pop(fresh?'Новый ростер':'Настройки ростера',field('nm','Название',r.name)+field('side','Армия и период (подпись)',r.side)+field('limit','Лимит очков',r.limit,true)+'<p><small>Каталог содержит часть профилей Германии. Для других армий используй свои юниты.</small></p>'+(fresh?'<button type="button" onclick="modal.close();addRoster(sample())">Загрузить пример на 3000</button>':'<button type="button" class="bad" onclick="dropRoster()">Удалить ростер</button>'),()=>{
+ let obj={name:$('nm').value.trim(),side:$('side').value.trim(),limit:+$('limit').value}
+ if(fresh)addRoster({...obj,ps:[{t:0,name:'Стрелковый взвод',units:[]}]});else change(()=>Object.assign(r,obj))
+ })
+}
+function dropRoster(){if(!confirm('Удалить текущий ростер с этого устройства?'))return;modal.close();change(()=>{data.list.splice(data.idx,1);if(!data.list.length)data.list.push(sample());data.idx=pi=0;ui=-1})}
+function platoon(mod=false){
+ let p=mod?P():{t:0,name:types[0],units:[]}
+ pop(mod?'Изменить взвод':'Добавить взвод','<label>Тип взвода</label><select id="kind" onchange="$(\'nm\').value=types[+this.value]">'+opts(types,p.t)+'</select>'+field('nm','Название',p.name)+(mod?'<p><button class="bad" type="button" onclick="dropP()">Удалить взвод</button></p>':''),()=>change(()=>{p.name=$('nm').value.trim();p.t=+$('kind').value;if(!mod)pi=R().ps.push(p)-1;ui=-1}))
+}
+function dropP(){if(confirm('Убрать взвод со всеми юнитами?')){modal.close();change(()=>{R().ps.splice(pi,1);pi=0;ui=-1})}}
+function manual(){
+ if(!P())return platoon()
+ pop('Свой юнит',field('nm','Название','')+field('pr','Цена с оснащением','',true),()=>change(()=>ui=P().units.push({...make(-1),name:$('nm').value.trim(),override:+$('pr').value})-1))
+}
+function review(){let a=check(R());pop('Базовая проверка',(a.length?a.map(s=>'<p>• '+esc(s)+'</p>').join(''):'<p>Замечаний по базовым проверкам нет.</p>')+'<p>Проверяются лимит, число взводов и часть обязательных слотов. Эпоха, транспорт, буксировка, специальные правила и все ограничения селекторов требуют ручной сверки.</p>')}
+function textList(){
+ const r=R()
+ return [r.name,r.side+' · Bolt Action V3',total(r)+' / '+r.limit+' очк. · '+dice(r)+' куб.',...r.ps.map((p,i)=>'\n'+(i+1)+'. '+p.name+' — '+subtotal(p)+' очк.\n'+p.units.map(u=>'  '+cost(u)+'  '+unitName(u)+'  /  '+details(u)).join('\n'))].join('\n')
+}
+function download(fmt){
+ const json=fmt==='json',a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([json?JSON.stringify({format:'orderdice-1',roster:R()},null,2):textList()],{type:json?'application/json':'text/plain;charset=utf-8'}))
+ a.download=R().name.replace(/[^a-zа-яё0-9_-]+/gi,'_')+'.'+fmt;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function exportsMenu(){pop('Экспорт ростера','<p>JSON сохраняет настройки для дальнейшего редактирования. Текст можно отправить сопернику.</p><div class="wrap"><button type="button" onclick="download(\'json\')">↓ JSON</button><button type="button" onclick="download(\'txt\')">↓ Текст</button><button type="button" onclick="printList()">Печать / PDF</button><button type="button" onclick="copyList()">Копировать</button></div><p><textarea id="preview" readonly rows="10">'+esc(textList())+'</textarea></p>')}
+async function copyList(){try{await navigator.clipboard.writeText(textList());modal.close();toast('Ростер скопирован')}catch{$('preview').select();document.execCommand('copy')}}
+function printList(){$('paper').textContent=textList();modal.close();window.print()}
+function openFile(){$('file').value='';$('file').click()}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{if(f.size>5000000)throw Error();let v=JSON.parse(await f.text());if(v.format!=='orderdice-1')throw Error();addRoster(validate(v.roster));toast('Ростер импортирован')}catch{toast('Нужен корректный JSON Order Dice v1')}
+}
+$('wheels').innerHTML=Array.from({length:6},(_,i)=>'<circle cx="'+(85+i*30)+'" cy="107" r="12"/><circle cx="'+(85+i*30)+'" cy="107" r="5"/>').join('')
+save();render()
+</script></html>
